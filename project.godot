@@ -2,8 +2,8 @@
 config_version=5
 
 [application]
-config/name="Lyria — Sala de teste"
-run/main_scene="res://scenes/test_room.tscn"
+config/name="Lyria — Metroidvania"
+run/main_scene="res://scenes/opening_cutscene.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [display]
