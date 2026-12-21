@@ -24,3 +24,13 @@ Projeto autoral de plataforma 2D de fantasia sombria em Godot 4.x. A primeira et
 - `scenes/test_room.tscn`: cena principal.
 
 O atlas é irregular e os recortes ainda não são um TileSet de grade normalizado. Futuras etapas: preparar o atlas de produção, adicionar TileMapLayer, celas, elevador, NPCs e combate. A narrativa, as artes e os níveis serão desenvolvidos de forma original.
+
+## Assets da prisão drow
+
+- `assets/tilesets/`: arquitetura drow, celas e estruturas de madeira. O terreno rochoso azul já está em `assets/terrain_blue.png`.
+- `assets/backgrounds/underdark_parallax.png`: fundo conceitual de cavernas e arquitetura subterrânea.
+- `assets/props/`: decoração e magia, cozinha, posto de guarda e elevador.
+- `assets/enemies/drow_guard/`: arte conceitual, cinco folhas de sprites e recurso `drow_guard_frames.tres` com sete animações.
+- `scenes/drow_guard_preview.tscn`: demonstração independente. Abra a cena e pressione F6. Teclas 1–7 selecionam os ciclos; Espaço retoma a demonstração automática.
+
+As imagens originais foram preservadas. Os atlas de cenário ainda exigem recorte, configuração de colisão e composição no mapa. As animações do guarda usam recortes preliminares; a corrida reutiliza o quadro 4 no lugar do 8 (faltava a espada). A cena do guarda é apenas visual, sem IA, dano, hitboxes ou integração com a sala principal. O fundo é uma imagem única; separar planos será necessário para um parallax completo.
