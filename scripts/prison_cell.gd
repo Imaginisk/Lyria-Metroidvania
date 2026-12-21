@@ -1,52 +1,36 @@
 extends Node2D
+const Drow = preload("res://area/Guard.gd")
 
-const Art = preload("res://area/Art.gd")
-const START = Vector2(-610,-962)
-var hero = preload("res://area/Hero.tscn").instantiate()
-var lift = preload("res://area/Lift.tscn").instantiate()
-var hud = preload("res://area/HUD.tscn").instantiate()
-var rooms = preload("res://area/Rooms.tscn").instantiate()
-var camera := Camera2D.new()
-var key
-var keeper
+@onready var hero = $Personagens/Lyria
+@onready var lift = $Elevador
+@onready var hud = $Interface
+@onready var camera: Camera2D = $Personagens/Lyria/Camera2D
+@onready var key: Sprite2D = $Chave
+@onready var keeper = get_node_or_null("Personagens/Carcereiro")
+@onready var air = $Atmosfera
+@onready var checkpoint: Vector2 = hero.position
+@export var fall_limit := 580.0
 var has_key := false
 var visited := false
 var inserted := false
 var note := ""
 var remaining := 0.0
-var checkpoint := START
 var shake := 0.0
-var air = preload("res://area/Air.gd").new()
 var shadow
 var freeze := 0.0
 
 func _ready():
-    add_child(rooms)
-    add_child(air)
-    shadow = air.halo(self,Vector2.ZERO,Vector2(0.76,0.12),Color(0,0,0.07,0.83))
-    add_child(lift)
-    hero.position = START
-    add_child(hero)
+    hero.ladders = $Escadas.get_children()
     hero.hurt.connect(impact.bind(hero))
-    camera.position = Vector2(0,-72)
-    camera.position_smoothing_enabled = true
-    camera.position_smoothing_speed = 7
-    camera.limit_left = -2016
-    camera.limit_right = 2016
-    camera.limit_bottom = 584
-    hero.add_child(camera)
-    add_child(hud)
-    key = Art.place(self,"props/guard_post",[534,821,246,165],-1500,-477,78)
+    for guard in $Personagens.get_children():
+        if guard is Drow:
+            guard.hero = hero
+            hero.strike.connect(guard.receive)
+            guard.impact.connect(impact.bind(guard))
+    shadow = air.halo(self,Vector2.ZERO,Vector2(0.76,0.12),Color(0,0,0.07,0.83))
     var bob = create_tween().set_loops()
     bob.tween_property(key,"position:y",key.position.y-10,0.85)
     bob.tween_property(key,"position:y",key.position.y+0,0.85)
-    for point in [Vector2(1420,-384),Vector2(1270,384),Vector2(-650,0),Vector2(-1510,-384)]:
-        var g = preload("res://area/Guard.tscn").instantiate()
-        g.hero = hero
-        g.position = point
-        add_child(g)
-        g.impact.connect(impact.bind(g))
-        keeper = g
     tell("A voz  •  Siga até o poço central. Desça pela abertura à direita.",5)
 
 func tell(line,seconds=3):
@@ -56,7 +40,7 @@ func tell(line,seconds=3):
 func impact(target):
     air.spark(target.position-Vector2(0,55))
     freeze = 0.05
-    for actor in get_children():
+    for actor in $Personagens.get_children():
         if actor==hero or actor.has_signal("impact"):
             actor.set_physics_process(false)
             actor.anim.speed_scale = 0
@@ -78,7 +62,7 @@ func zone(x,y):
 func _physics_process(dt):
     var use := Input.is_action_just_pressed("use")
     remaining -= dt
-    if hero.hp<=0 or hero.position.y>580:
+    if hero.hp<=0 or hero.position.y>fall_limit:
         hero.position = checkpoint
         hero.velocity = Vector2.ZERO
         hero.hp = 5
@@ -97,8 +81,8 @@ func _physics_process(dt):
             return
     elif hero.riding:
         hint = "Subindo pelo poço das prisões…"
-    elif absf(x)<88 and absf(y)<18:
-        checkpoint = Vector2(0,-3)
+    elif absf(x-lift.position.x)<88 and absf(y-lift.position.y)<18:
+        checkpoint = lift.position + Vector2(0,-3)
         if not visited:
             visited = true
             remaining = 0
@@ -115,21 +99,21 @@ func _physics_process(dt):
         else:
             hint = "Interagir  •  Subir no elevador"
             if use:
-                hero.position = Vector2(0,-0.1)
+                hero.position = lift.position + Vector2(0,-0.1)
                 hero.riding = true
                 hero.velocity = Vector2.ZERO
                 lift.start()
-    elif absf(x+1500)<115 and absf(y+384)<50 and not has_key:
-        hint = "Derrote o carcereiro" if keeper.hp>0 else "Interagir  •  Pegar chave"
-        if use and keeper.hp==0:
+    elif absf(x-key.position.x)<115 and absf(y-key.position.y-125)<52 and not has_key:
+        hint = "Derrote o carcereiro" if keeper and keeper.hp>0 else "Interagir  •  Pegar chave"
+        if use and (not keeper or keeper.hp==0):
             has_key = true
             key.hide()
             tell("Chave de ativação obtida  •  Volte ao centro pela direita.")
-    elif y< -850 and x>160:
+    elif hero.global_position.distance_to($Prisioneiro.global_position)<270:
         hint = "Interagir  •  Ouvir o prisioneiro"
         if use:
             tell("Prisioneiro  •  O carcereiro ronda o baú a oeste. Espere a espada baixar.")
-    elif absf(absf(x)-1632)<85 and y>=-20:
+    elif hero.ladders.any(func(a): return absf(a.global_position.x-x)<85 and y>=a.global_position.y-20):
         hint = "↑ ↓   Escada do subsolo"
     elif y>220:
         hint = "Escadas nas duas extremidades da galeria"
@@ -145,7 +129,7 @@ func _process(dt):
     if freeze>0:
         freeze -= dt
         if freeze<=0:
-            for actor in get_children():
+            for actor in $Personagens.get_children():
                 if actor==hero or actor.has_signal("impact"):
                     actor.set_physics_process(true)
                     actor.anim.speed_scale = 1

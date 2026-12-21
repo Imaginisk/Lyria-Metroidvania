@@ -2,7 +2,7 @@ extends Node2D
 
 signal impact
 var hero
-var anim := AnimatedSprite2D.new()
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 var hp := 3
 var state := "idle"
 var clock := 0.0
@@ -11,12 +11,7 @@ var face := -1
 
 func _ready():
     home = position.x
-    anim.sprite_frames = preload("res://assets/enemies/drow_guard/drow_guard_frames.tres")
-    anim.scale = Vector2.ONE*0.34
-    add_child(anim)
     enter("idle",1.0)
-    if hero:
-        hero.strike.connect(receive)
 
 func enter(next,duration):
     state = next

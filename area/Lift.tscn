@@ -1,6 +1,47 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://area/Lift.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/elevator.png" id="2_cum7r"]
 
-[node name="Lift" type="AnimatableBody2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbj6w"]
+size = Vector2(194, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3b70"]
+resource_local_to_scene = true
+atlas = ExtResource("2_cum7r")
+region = Rect2(360, 4, 304, 373)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b07uj"]
+atlas = ExtResource("2_cum7r")
+region = Rect2(1339, 292, 249, 81)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kydv2"]
+atlas = ExtResource("2_cum7r")
+region = Rect2(997, 807, 290, 141)
+filter_clip = true
+
+[node name="Lift" type="AnimatableBody2D" unique_id=1485975866]
 script = ExtResource("1")
+
+[node name="CollisionShape2D_617" type="CollisionShape2D" parent="." unique_id=827366336]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_jbj6w")
+one_way_collision = true
+
+[node name="Cabine" type="Sprite2D" parent="." unique_id=1396233342]
+z_index = -1
+position = Vector2(0, -105.49506)
+scale = Vector2(0.60855263, 0.60855263)
+texture = SubResource("AtlasTexture_i3b70")
+
+[node name="Sprite2D_619" type="Sprite2D" parent="." unique_id=10025248]
+position = Vector2(0, 8.1204815)
+scale = Vector2(0.7871486, 0.7871486)
+texture = SubResource("AtlasTexture_b07uj")
+
+[node name="Alavanca" type="Sprite2D" parent="." unique_id=1148480686]
+position = Vector2(-65, -16.531034)
+scale = Vector2(0.23448277, 0.23448277)
+texture = SubResource("AtlasTexture_kydv2")

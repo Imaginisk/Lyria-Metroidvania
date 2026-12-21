@@ -14,7 +14,7 @@ const DIALOGUE: Array[String] = [
     "Irei abrir a cela.",
     "Você sabe onde me encontrar."
 ]
-const NEXT_SCENE = "res://scenes/prison_cell.tscn"
+const NEXT_SCENE = "res://levels/umbraterra/umbraterra.tscn"
 var frame_index := 0
 var ending := false
 @onready var artwork: TextureRect = $Artwork

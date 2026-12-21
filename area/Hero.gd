@@ -2,15 +2,15 @@ extends CharacterBody2D
 
 signal strike
 signal hurt
-const Art = preload("res://area/Art.gd")
 const INPUTS = {
     "west":[KEY_A,KEY_LEFT,JOY_BUTTON_DPAD_LEFT], "east":[KEY_D,KEY_RIGHT,JOY_BUTTON_DPAD_RIGHT],
     "up":[KEY_W,KEY_UP,JOY_BUTTON_DPAD_UP], "duck":[KEY_S,KEY_DOWN,JOY_BUTTON_DPAD_DOWN],
     "dash":[KEY_SHIFT,JOY_BUTTON_RIGHT_SHOULDER], "jump":[KEY_SPACE,JOY_BUTTON_A],
     "whip":[KEY_J,JOY_BUTTON_X], "roll":[KEY_K,JOY_BUTTON_B], "use":[KEY_E,JOY_BUTTON_Y]}
-var anim := AnimatedSprite2D.new()
-var shape := CollisionShape2D.new()
-var chain := Node2D.new()
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var shape: CollisionShape2D = $Colisao
+@onready var chain: Node2D = $Corrente
+var ladders: Array[Node] = []
 var hp := 5
 var mana := 2.0
 var face := 1
@@ -43,20 +43,6 @@ func _ready():
             axis.axis = JOY_AXIS_LEFT_X if a in ["west","east"] else JOY_AXIS_LEFT_Y
             axis.axis_value = -1 if a in ["west","up"] else 1
             InputMap.action_add_event(a,axis)
-    shape.shape = RectangleShape2D.new()
-    shape.shape.size = Vector2(36,92)
-    shape.position.y = -46
-    add_child(shape)
-    anim.sprite_frames = preload("res://assets/player/lyria_general/lyria_general_frames.tres")
-    anim.scale = Vector2.ONE*0.24
-    anim.position.y = -56
-    add_child(anim)
-    add_child(chain)
-    for i in 6:
-        var link = Art.place(chain,"props/elevator",[133,410,84,275],0,0,9)
-        link.rotation = -PI/2
-        link.position = Vector2(19+25*i,0)
-    chain.hide()
 
 func take_hit(dir):
     if immune>0 or riding or hp<=0:
@@ -75,7 +61,14 @@ func _physics_process(dt):
     mana = minf(2,mana+dt*0.28)
     var axis := Input.get_axis("west","east")
     var vertical := Input.get_axis("up","duck")
-    var ladder := absf(absf(position.x)-1632)<48 and position.y>=-1 and position.y<=385
+    var ladder := false
+    var top := 0.0
+    for anchor in ladders:
+        var diff = global_position-anchor.global_position
+        if absf(diff.x)<48 and diff.y>=-1 and diff.y<=385:
+            top = anchor.global_position.y
+            ladder = true
+            break
     if not ladder or axis!=0 or action=="hurt":
         climbing = false
     if ladder and vertical!=0 and axis==0 and action=="":
@@ -117,9 +110,9 @@ func _physics_process(dt):
         var speed := 310 if sprint else 150
         velocity.x = move_toward(velocity.x,0 if low or action=="attack" else speed*axis,1600*dt)
     if climbing:
-        position.y = clampf(position.y+vertical*230*dt,0,384)
+        global_position.y = clampf(global_position.y+vertical*230*dt,top,top+384)
         velocity = Vector2.ZERO
-        if position.y in [0.0,384.0]:
+        if global_position.y in [top,top+384]:
             climbing = false
     else:
         if buffer>0 and grace>0 and action=="":

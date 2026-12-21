@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://area/Guard.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/drow_guard/drow_guard_frames.tres" id="2_dao2a"]
 
-[node name="Guard" type="Node2D"]
+[node name="Node2D_641" type="Node2D" unique_id=1701105947]
 script = ExtResource("1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1277479814]
+position = Vector2(0, -75)
+scale = Vector2(0.34, 0.34)
+sprite_frames = ExtResource("2_dao2a")
+animation = &"idle"

@@ -1,6 +1,8 @@
 # Lyria — A prisão da Umbraterra
 
-Primeira área jogável em Godot 4.x, testada com 4.7.2. Importe project.godot e pressione F5. Para testar só a prisão, abra scenes/prison_cell.tscn e use F6.
+Primeira área jogável em Godot 4.x, testada com 4.7.2. Importe project.godot e pressione F5. Para testar só a prisão, abra levels/umbraterra/umbraterra.tscn e use F6.
+**[Guia de edição manual do mapa e da paleta](levels/LEIA-ME.md)**
+
 
 ## Controles
 
@@ -27,7 +29,7 @@ Saia da cela pela direita e caia pelo vão central. Pare sobre a cabine para des
 
 ## Implementação e validação
 
-scripts/prison_cell.gd coordena as cenas de area/. Rooms cria os TileMapLayer com superfícies unidirecionais. O salto alcança cerca de 126 px para desníveis de 96 px. Lift usa AnimatableBody2D. Os recortes usam os PNG originais. O poço da primeira folha liga a prisão ao centro da segunda. As distâncias e a ligação por queda foram interpretadas a partir dos desenhos.
+scripts/prison_cell.gd coordena as cenas de area/. Os TileMapLayer e objetos são salvos na cena editável. O salto alcança cerca de 126 px para desníveis de 96 px. Lift usa AnimatableBody2D. Os recortes usam os PNG originais. O poço da primeira folha liga a prisão ao centro da segunda. As distâncias e a ligação por queda foram interpretadas a partir dos desenhos.
 
 Execute `godot --headless --fixed-fps 60 -s tests/escape.gd` após importar. Repita com `-- --death` para verificar a chave após morrer. O teste usa ações de entrada, percorre os dois lados e verifica a posição final da cabine. A variante de morte injeta dano após a coleta.
 
@@ -39,6 +41,6 @@ Faltam ciclos exclusivos de Lyria golpeando com corrente, sofrendo dano e subind
 
 A prisão fica suspensa no interior da caverna. As galerias dos drows ficam abaixo da cela inicial. A câmera acompanha o movimento com antecipação horizontal de até 82 px. Os indicadores de vida e mana ficam no canto esquerdo e o objetivo no direito.
 
-Em area/Air.gd, os planos Parallax2D acompanham a câmera em velocidades diferentes. No eixo horizontal, a caverna distante usa 0,16×, as formações intermediárias 0,47× e a névoa 0,63×. A arquitetura e a física usam 1×. Correntes e estalactites passam à frente a 1,24× e as pedras próximas a 1,55×. O deslocamento vertical dos planos próximos é pequeno para preservar a visibilidade durante a viagem de elevador.
+Na árvore Atmosfera da cena, os planos Parallax2D acompanham a câmera em velocidades diferentes. No eixo horizontal, a caverna distante usa 0,16×, as formações intermediárias 0,47× e a névoa 0,63×. A arquitetura e a física usam 1×. Correntes e estalactites passam à frente a 1,24× e as pedras próximas a 1,55×. O deslocamento vertical dos planos próximos é pequeno para preservar a visibilidade durante a viagem de elevador.
 
-As fundações em area/Rooms.gd são decorativas. As colisões continuam no TileMapLayer e na cabine. A cozinha recebe luz alaranjada do forno, os quartos usam violeta e o poço usa azul. Os PNG originais permanecem intactos.
+As fundações em Cenario/Fundacoes são decorativas. As colisões continuam no TileMapLayer e na cabine. A cozinha recebe luz alaranjada do forno, os quartos usam violeta e o poço usa azul. Os PNG originais permanecem intactos.

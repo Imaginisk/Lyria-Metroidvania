@@ -1,0 +1,475 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/drow_prison.png" id="1_1r760"]
+[ext_resource type="Texture2D" path="res://assets/props/kitchen.png" id="2_fg4u7"]
+[ext_resource type="Texture2D" path="res://assets/props/guard_post.png" id="3_tjbj3"]
+[ext_resource type="Texture2D" path="res://assets/props/textiles_and_magic.png" id="4_y4ytb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/drow_architecture.png" id="5_l5djl"]
+[ext_resource type="Texture2D" path="res://assets/props/elevator.png" id="6_3cu2t"]
+[ext_resource type="Texture2D" path="res://assets/terrain_blue.png" id="7_a4dtv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cslng"]
+atlas = ExtResource("1_1r760")
+region = Rect2(9, 16, 229, 251)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1omvw"]
+atlas = ExtResource("1_1r760")
+region = Rect2(260, 43, 186, 226)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6my51"]
+atlas = ExtResource("1_1r760")
+region = Rect2(1202, 973, 113, 167)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwabq"]
+atlas = ExtResource("1_1r760")
+region = Rect2(5, 1034, 241, 99)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uty10"]
+atlas = ExtResource("1_1r760")
+region = Rect2(938, 9, 193, 269)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdxcd"]
+atlas = ExtResource("1_1r760")
+region = Rect2(980, 796, 123, 157)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dissg"]
+atlas = ExtResource("2_fg4u7")
+region = Rect2(494, 803, 220, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0k68r"]
+atlas = ExtResource("2_fg4u7")
+region = Rect2(27, 576, 254, 197)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g08si"]
+atlas = ExtResource("2_fg4u7")
+region = Rect2(29, 71, 246, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3llg"]
+atlas = ExtResource("2_fg4u7")
+region = Rect2(548, 43, 231, 275)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ftoh"]
+atlas = ExtResource("2_fg4u7")
+region = Rect2(14, 367, 324, 181)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfut0"]
+atlas = ExtResource("2_fg4u7")
+region = Rect2(543, 357, 242, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kf078"]
+atlas = ExtResource("2_fg4u7")
+region = Rect2(755, 805, 243, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4t1at"]
+atlas = ExtResource("3_tjbj3")
+region = Rect2(817, 39, 260, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_518fb"]
+atlas = ExtResource("3_tjbj3")
+region = Rect2(1048, 799, 212, 185)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gaxec"]
+atlas = ExtResource("3_tjbj3")
+region = Rect2(1322, 22, 186, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13tnq"]
+atlas = ExtResource("3_tjbj3")
+region = Rect2(25, 9, 259, 274)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ide50"]
+atlas = ExtResource("3_tjbj3")
+region = Rect2(10, 534, 298, 219)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do5ql"]
+atlas = ExtResource("4_y4ytb")
+region = Rect2(1036, 580, 216, 142)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12h38"]
+atlas = ExtResource("4_y4ytb")
+region = Rect2(785, 267, 240, 226)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81wg5"]
+atlas = ExtResource("4_y4ytb")
+region = Rect2(1052, 352, 198, 126)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htwre"]
+atlas = ExtResource("4_y4ytb")
+region = Rect2(52, 760, 152, 230)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekac3"]
+atlas = ExtResource("4_y4ytb")
+region = Rect2(1324, 25, 176, 228)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvyxi"]
+atlas = ExtResource("5_l5djl")
+region = Rect2(31, 260, 102, 230)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0a1l"]
+atlas = ExtResource("5_l5djl")
+region = Rect2(21, 695, 222, 229)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkp8g"]
+atlas = ExtResource("5_l5djl")
+region = Rect2(924, 937, 163, 193)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xu2d"]
+atlas = ExtResource("5_l5djl")
+region = Rect2(1141, 529, 220, 166)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf4tv"]
+atlas = ExtResource("5_l5djl")
+region = Rect2(12, 527, 208, 167)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7aam2"]
+atlas = ExtResource("6_3cu2t")
+region = Rect2(414, 413, 47, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a218"]
+atlas = ExtResource("6_3cu2t")
+region = Rect2(33, 717, 201, 251)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iepl8"]
+atlas = ExtResource("6_3cu2t")
+region = Rect2(746, 409, 89, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0ypj"]
+atlas = ExtResource("7_a4dtv")
+region = Rect2(31, 273, 103, 215)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6r2mm"]
+atlas = ExtResource("7_a4dtv")
+region = Rect2(996, 267, 110, 227)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43iex"]
+atlas = ExtResource("7_a4dtv")
+region = Rect2(735, 935, 131, 180)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6skkv"]
+atlas = ExtResource("7_a4dtv")
+region = Rect2(240, 283, 201, 198)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64rc3"]
+atlas = ExtResource("7_a4dtv")
+region = Rect2(944, 935, 171, 182)
+filter_clip = true
+
+[node name="Paleta" type="Node2D" unique_id=1830546104]
+
+[node name="Prisao" type="Node2D" parent="." unique_id=1367115622]
+
+[node name="@Label@2" type="Label" parent="Prisao" unique_id=1146440728]
+offset_left = 20.0
+offset_right = 20.0
+theme_override_font_sizes/font_size = 27
+text = "Prisao"
+
+[node name="Prisao_9_16_293" type="Sprite2D" parent="Prisao" unique_id=1587999325]
+z_index = -2
+position = Vector2(152, 155)
+scale = Vector2(0.87649405, 0.87649405)
+texture = SubResource("AtlasTexture_cslng")
+
+[node name="Prisao_260_43_295" type="Sprite2D" parent="Prisao" unique_id=437128205]
+z_index = -2
+position = Vector2(452, 155.00002)
+scale = Vector2(0.97345126, 0.97345126)
+texture = SubResource("AtlasTexture_1omvw")
+
+[node name="Prisao_1202_973_296" type="Sprite2D" parent="Prisao" unique_id=1639255147]
+z_index = -2
+position = Vector2(752, 232.48672)
+scale = Vector2(0.38938054, 0.38938054)
+texture = SubResource("AtlasTexture_6my51")
+
+[node name="Prisao_5_1034_353" type="Sprite2D" parent="Prisao" unique_id=1381749240]
+z_index = -2
+position = Vector2(1052, 235.42323)
+scale = Vector2(0.5975104, 0.5975104)
+texture = SubResource("AtlasTexture_bwabq")
+
+[node name="Prisao_938_9_354" type="Sprite2D" parent="Prisao" unique_id=1233688771]
+z_index = -2
+position = Vector2(1352, 155)
+scale = Vector2(0.81784385, 0.81784385)
+texture = SubResource("AtlasTexture_uty10")
+
+[node name="Prisao_980_796_355" type="Sprite2D" parent="Prisao" unique_id=5387378]
+z_index = -2
+position = Vector2(1652, 206.28455)
+scale = Vector2(0.7479675, 0.7479675)
+texture = SubResource("AtlasTexture_kdxcd")
+
+[node name="Cozinha" type="Node2D" parent="." unique_id=310025384]
+
+[node name="@Label@3" type="Label" parent="Cozinha" unique_id=324747736]
+offset_left = 20.0
+offset_top = 280.0
+offset_right = 20.0
+offset_bottom = 280.0
+theme_override_font_sizes/font_size = 27
+text = "Cozinha"
+
+[node name="Cozinha_494_803_430" type="Sprite2D" parent="Cozinha" unique_id=1588604442]
+z_index = -2
+position = Vector2(152, 503.9818)
+scale = Vector2(0.42727274, 0.42727274)
+texture = SubResource("AtlasTexture_dissg")
+
+[node name="Cozinha_27_576_288" type="Sprite2D" parent="Cozinha" unique_id=1252539291]
+z_index = -2
+position = Vector2(452, 503.8937)
+scale = Vector2(0.41732284, 0.41732284)
+texture = SubResource("AtlasTexture_0k68r")
+
+[node name="Cozinha_29_71_289" type="Sprite2D" parent="Cozinha" unique_id=776258628]
+z_index = -2
+position = Vector2(752, 488.77237)
+scale = Vector2(0.45528457, 0.45528457)
+texture = SubResource("AtlasTexture_g08si")
+
+[node name="Cozinha_548_43_422" type="Sprite2D" parent="Cozinha" unique_id=1788045172]
+z_index = -2
+position = Vector2(1052, 435)
+scale = Vector2(0.8, 0.8)
+texture = SubResource("AtlasTexture_o3llg")
+
+[node name="Cozinha_14_367_423" type="Sprite2D" parent="Cozinha" unique_id=335780707]
+z_index = -2
+position = Vector2(1352, 496.11884)
+scale = Vector2(0.54012346, 0.54012346)
+texture = SubResource("AtlasTexture_4ftoh")
+
+[node name="Cozinha_543_357_424" type="Sprite2D" parent="Cozinha" unique_id=1946680150]
+z_index = -2
+position = Vector2(1652, 502.82645)
+scale = Vector2(0.446281, 0.446281)
+texture = SubResource("AtlasTexture_hfut0")
+
+[node name="Cozinha_755_805_431" type="Sprite2D" parent="Cozinha" unique_id=1602775063]
+z_index = -2
+position = Vector2(152, 777.5926)
+scale = Vector2(0.49382716, 0.49382716)
+texture = SubResource("AtlasTexture_kf078")
+
+[node name="Guarda" type="Node2D" parent="." unique_id=1376507967]
+
+[node name="@Label@4" type="Label" parent="Guarda" unique_id=1944167101]
+offset_left = 20.0
+offset_top = 840.0
+offset_right = 20.0
+offset_bottom = 840.0
+theme_override_font_sizes/font_size = 27
+text = "Guarda"
+
+[node name="Guarda_817_39_429" type="Sprite2D" parent="Guarda" unique_id=139488475]
+z_index = -2
+position = Vector2(152, 1042.123)
+scale = Vector2(0.5153846, 0.5153846)
+texture = SubResource("AtlasTexture_4t1at")
+
+[node name="Guarda_1048_799_438" type="Sprite2D" parent="Guarda" unique_id=224218175]
+z_index = -2
+position = Vector2(452, 1052.2052)
+scale = Vector2(0.5707547, 0.5707547)
+texture = SubResource("AtlasTexture_518fb")
+
+[node name="Guarda_1322_22_286" type="Sprite2D" parent="Guarda" unique_id=127176326]
+z_index = -2
+position = Vector2(752, 1035.914)
+scale = Vector2(0.53763443, 0.53763443)
+texture = SubResource("AtlasTexture_gaxec")
+
+[node name="Guarda_25_9_425" type="Sprite2D" parent="Guarda" unique_id=492566102]
+z_index = -2
+position = Vector2(1052, 1027.7722)
+scale = Vector2(0.5637066, 0.5637066)
+texture = SubResource("AtlasTexture_13tnq")
+
+[node name="Guarda_10_534_428" type="Sprite2D" parent="Guarda" unique_id=1586722723]
+z_index = -2
+position = Vector2(1352, 1053.557)
+scale = Vector2(0.46979865, 0.46979865)
+texture = SubResource("AtlasTexture_ide50")
+
+[node name="Tecidos" type="Node2D" parent="." unique_id=363614964]
+
+[node name="@Label@5" type="Label" parent="Tecidos" unique_id=19583680]
+offset_left = 20.0
+offset_top = 1120.0
+offset_right = 20.0
+offset_bottom = 1120.0
+theme_override_font_sizes/font_size = 27
+text = "Tecidos"
+
+[node name="Tecidos_1036_580_291" type="Sprite2D" parent="Tecidos" unique_id=1062424631]
+z_index = -2
+position = Vector2(152, 1357.7177)
+scale = Vector2(0.38425925, 0.38425925)
+texture = SubResource("AtlasTexture_do5ql")
+
+[node name="Tecidos_785_267_413" type="Sprite2D" parent="Tecidos" unique_id=2103609192]
+z_index = -2
+position = Vector2(452, 1308.725)
+scale = Vector2(0.675, 0.675)
+texture = SubResource("AtlasTexture_12h38")
+
+[node name="Tecidos_1052_352_414" type="Sprite2D" parent="Tecidos" unique_id=1168064464]
+z_index = -2
+position = Vector2(752, 1352.2273)
+scale = Vector2(0.52020204, 0.52020204)
+texture = SubResource("AtlasTexture_81wg5")
+
+[node name="Tecidos_52_760_290" type="Sprite2D" parent="Tecidos" unique_id=1522345309]
+z_index = -2
+position = Vector2(1052, 1344.1448)
+scale = Vector2(0.35526314, 0.35526314)
+texture = SubResource("AtlasTexture_htwre")
+
+[node name="Tecidos_1324_25_439" type="Sprite2D" parent="Tecidos" unique_id=1851088555]
+z_index = -2
+position = Vector2(1352, 1316.9886)
+scale = Vector2(0.59659094, 0.59659094)
+texture = SubResource("AtlasTexture_ekac3")
+
+[node name="Arquitetura" type="Node2D" parent="." unique_id=520783146]
+
+[node name="@Label@6" type="Label" parent="Arquitetura" unique_id=1177698011]
+offset_left = 20.0
+offset_top = 1400.0
+offset_right = 20.0
+offset_bottom = 1400.0
+theme_override_font_sizes/font_size = 27
+text = "Arquitetura"
+
+[node name="Arquitetura_31_260_261" type="Sprite2D" parent="Arquitetura" unique_id=278492888]
+z_index = -2
+position = Vector2(152, 1568.0392)
+scale = Vector2(0.84313726, 0.84313726)
+texture = SubResource("AtlasTexture_lvyxi")
+
+[node name="Arquitetura_21_695_292" type="Sprite2D" parent="Arquitetura" unique_id=132202259]
+z_index = -2
+position = Vector2(452, 1555)
+scale = Vector2(0.96069866, 0.96069866)
+texture = SubResource("AtlasTexture_n0a1l")
+
+[node name="Arquitetura_924_937_284" type="Sprite2D" parent="Arquitetura" unique_id=1763552886]
+z_index = -2
+position = Vector2(752, 1617.6381)
+scale = Vector2(0.49079755, 0.49079755)
+texture = SubResource("AtlasTexture_lkp8g")
+
+[node name="Arquitetura_1141_529_378" type="Sprite2D" parent="Arquitetura" unique_id=1886910250]
+z_index = -2
+position = Vector2(1052, 1614.4454)
+scale = Vector2(0.6090909, 0.6090909)
+texture = SubResource("AtlasTexture_6xu2d")
+
+[node name="Arquitetura_12_527_19" type="Sprite2D" parent="Arquitetura" unique_id=1092147984]
+z_index = -2
+position = Vector2(1352, 1608.3966)
+scale = Vector2(0.67788464, 0.67788464)
+texture = SubResource("AtlasTexture_wf4tv")
+
+[node name="Elevador" type="Node2D" parent="." unique_id=350791518]
+
+[node name="@Label@7" type="Label" parent="Elevador" unique_id=989006137]
+offset_left = 20.0
+offset_top = 1680.0
+offset_right = 20.0
+offset_bottom = 1680.0
+theme_override_font_sizes/font_size = 27
+text = "Elevador"
+
+[node name="Elevador_414_413_359" type="Sprite2D" parent="Elevador" unique_id=563367631]
+z_index = -2
+position = Vector2(152, 1835)
+scale = Vector2(0.84615386, 0.84615386)
+texture = SubResource("AtlasTexture_7aam2")
+
+[node name="Elevador_33_717_367" type="Sprite2D" parent="Elevador" unique_id=1727257027]
+z_index = -2
+position = Vector2(452, 1898.1716)
+scale = Vector2(0.37313432, 0.37313432)
+texture = SubResource("AtlasTexture_0a218")
+
+[node name="Elevador_746_409_368" type="Sprite2D" parent="Elevador" unique_id=1708774000]
+z_index = -2
+position = Vector2(752, 1848.6405)
+scale = Vector2(0.71910113, 0.71910113)
+texture = SubResource("AtlasTexture_iepl8")
+
+[node name="Rocha" type="Node2D" parent="." unique_id=618159102]
+
+[node name="@Label@8" type="Label" parent="Rocha" unique_id=388277822]
+offset_left = 20.0
+offset_top = 1960.0
+offset_right = 20.0
+offset_bottom = 1960.0
+theme_override_font_sizes/font_size = 27
+text = "Rocha"
+
+[node name="Rocha_31_273_219" type="Sprite2D" parent="Rocha" unique_id=95874221]
+z_index = -2
+position = Vector2(152, 2115)
+scale = Vector2(1.0232558, 1.0232558)
+texture = SubResource("AtlasTexture_p0ypj")
+
+[node name="Rocha_996_267_227" type="Sprite2D" parent="Rocha" unique_id=653484512]
+z_index = -2
+position = Vector2(452, 2129.041)
+scale = Vector2(0.8454546, 0.8454546)
+texture = SubResource("AtlasTexture_6r2mm")
+
+[node name="Rocha_735_935_410" type="Sprite2D" parent="Rocha" unique_id=1610557517]
+z_index = -2
+position = Vector2(752, 2143.9314)
+scale = Vector2(0.90076333, 0.90076333)
+texture = SubResource("AtlasTexture_43iex")
+
+[node name="Rocha_240_283_18" type="Sprite2D" parent="Rocha" unique_id=774204876]
+z_index = -2
+position = Vector2(1052, 2176.2388)
+scale = Vector2(0.49253732, 0.49253732)
+texture = SubResource("AtlasTexture_6skkv")
+
+[node name="Rocha_944_935_226" type="Sprite2D" parent="Rocha" unique_id=1298459989]
+z_index = -2
+position = Vector2(1352, 2115)
+scale = Vector2(1.2087913, 1.2087913)
+texture = SubResource("AtlasTexture_64rc3")
