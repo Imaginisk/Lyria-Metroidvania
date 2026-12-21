@@ -1,44 +1,36 @@
-# Lyria — Metroidvania
+# Lyria — A prisão da Umbraterra
 
-Projeto autoral de plataforma 2D de fantasia sombria em Godot 4.x. O projeto contém a abertura ilustrada e um protótipo jogável da cela, não o jogo completo.
-
-## Como executar
-
-1. Instale o Godot 4.x (testes feitos na versão 4.8).
-2. No gerenciador de projetos, escolha **Importar** e selecione `project.godot`.
-3. Pressione F5 para iniciar pela cutscene, ou F6 na cena `scenes/test_room.tscn` para acessar a sala de testes original.
+Primeira área jogável em Godot 4.x, testada com 4.7.2. Importe project.godot e pressione F5. Para testar só a prisão, abra scenes/prison_cell.tscn e use F6.
 
 ## Controles
 
-- A/D ou setas: movimento.
-- Shift: corrida.
-- Botões na tela: esquerda, direita e alternância de corrida.
-- Demonstração: alterna automaticamente entre os ciclos de caminhada e corrida.
+| Ação | Teclado | Controle |
+|---|---|---|
+| Avançar a abertura | Espaço ou Enter | A |
+| Pular abertura | Esc | Botão na tela |
+| Andar | A/D ou ← → | Direcional ou analógico esquerdo |
+| Correr | Segure Shift | Segure RB |
+| Pular | Espaço | A |
+| Agachar | S ou ↓ | Baixo |
+| Usar escada | W/S ou ↑ ↓ | Cima e baixo |
+| Atacar com corrente | J, segure para repetir | X |
+| Rolar | K | B |
+| Interagir | E | Y |
 
-## Estrutura
+Em telas de toque, use os botões simultaneamente. Correr deve ser mantido pressionado. Para simular a exibição da interface, execute `godot -- --touch`. A demonstração original continua em scenes/test_room.tscn com corrida alternável. As cenas de prévia dos dois personagens continuam disponíveis.
 
-- `assets/`: as duas folhas de animação da protagonista e o atlas rochoso azul 2.0.
-- `scripts/lyria.gd`: movimento, animação por regiões das folhas e colisão do personagem.
-- `scripts/terrain.gd`: construção modular da sala com recortes do atlas e colisões.
-- `scripts/test_room.gd`: câmera e controles.
-- `scenes/opening_cutscene.tscn`: abertura principal; `scenes/test_room.tscn`: sala de testes original.
+## Percurso
 
-O atlas é irregular e os recortes ainda não são um TileSet de grade normalizado. Futuras etapas: preparar o atlas de produção, adicionar TileMapLayer, celas, elevador, NPCs e combate. A narrativa, as artes e os níveis serão desenvolvidos de forma original.
+Saia da cela pela direita e caia pelo vão central. Pare sobre a cabine para descobrir o objetivo e registrar o retorno. À direita, salte pelos três patamares até os quartos ou siga por baixo até a cozinha. Desça a escada ao lado do forno para chegar ao posto. A galeria inferior une as duas escadas. Os quartos são uma exploração opcional.
 
-## Assets da prisão drow
+À esquerda do elevador, suba os degraus com saltos curtos. Derrote o carcereiro e interaja com a chave sobre o baú. Volte ao centro, interaja para inserir a chave e novamente para subir. No alto, interagir reinicia a abertura. A chave permanece após a morte durante a partida. Não há save em disco. A esquiva gasta um ponto de mana, recuperado com o tempo.
 
-- `assets/tilesets/`: arquitetura drow, celas e estruturas de madeira. O terreno rochoso azul já está em `assets/terrain_blue.png`.
-- `assets/backgrounds/underdark_parallax.png`: fundo conceitual de cavernas e arquitetura subterrânea.
-- `assets/props/`: decoração e magia, cozinha, posto de guarda e elevador.
-- `assets/enemies/drow_guard/`: arte conceitual, cinco folhas de sprites e recurso `drow_guard_frames.tres` com sete animações.
-- `scenes/drow_guard_preview.tscn`: demonstração independente. Abra a cena e pressione F6. Teclas 1–7 selecionam os ciclos; Espaço retoma a demonstração automática.
+## Implementação e validação
 
-As imagens originais foram preservadas. Os atlas de cenário ainda exigem recorte, configuração de colisão e composição no mapa. As animações do guarda usam recortes preliminares; a corrida atual usa os oito quadros da folha corrigida, com a espada presente em todos. A cena do guarda é apenas visual, sem IA, dano, hitboxes ou integração com a sala principal. O fundo é uma imagem única; separar planos será necessário para um parallax completo.
+scripts/prison_cell.gd coordena as cenas de area/. Rooms cria os TileMapLayer com superfícies unidirecionais. O salto alcança cerca de 126 px para desníveis de 96 px. Lift usa AnimatableBody2D. Os recortes usam os PNG originais. O poço da primeira folha liga a prisão ao centro da segunda. As distâncias e a ligação por queda foram interpretadas a partir dos desenhos.
 
-## Spritesheet geral da protagonista
+Execute `godot --headless --fixed-fps 60 -s tests/escape.gd` após importar. Repita com `-- --death` para verificar a chave após morrer. O teste usa ações de entrada, percorre os dois lados e verifica a posição final da cabine. A variante de morte injeta dano após a coleta.
 
-A folha completa fornecida pelo autor está em `assets/player/lyria_general/`, dividida em sete atlas PNG sem redimensionamento (103 quadros de 14 linhas). O recurso `lyria_general_frames.tres` e a cena independente `scenes/lyria_general_preview.tscn` permitem testar todas as sequências com F6 e as setas. Consulte o README da pasta para recompor a folha inteira. Nomes e taxas de animação são preliminares; a sala jogável mantém seus sprites prévios.
+## Arte pendente e limites
 
-## Abertura da prisão
-
-Cinco quadros originais em `assets/cutscenes/opening/`, com diálogo separado. Espaço, Enter ou o botão Continuar avançam os quadros. Escape ou Pular seguem direto para a cela. Depois da última fala, um fade leva à cena `scenes/prison_cell.tscn` com o controle manual habilitado. A cela é uma composição provisória sobre o terreno existente, não o mapa completo. Sem áudio ou dublagem por enquanto. O guarda mantém a cena independente de teste, agora com a corrida corrigida em oito quadros.
+Faltam ciclos exclusivos de Lyria golpeando com corrente, sofrendo dano e subindo escada. O jogo combina a ação especial e os elos do elevador, a transição de agachamento com reação ao golpe e o ciclo de caminhada na escada. Um prisioneiro fala atrás das grades, sem retrato ou sprite próprio. A luz azul usa partículas e sombra de contato. O parallax combina o fundo único e névoa. Não há oclusão dinâmica. Conferir recortes, contato dos pés, enquadramento, leitura dos golpes e controles em tela e hardware reais antes de publicar uma versão final.

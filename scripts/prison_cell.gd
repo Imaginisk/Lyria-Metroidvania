@@ -1,32 +1,155 @@
-extends "res://scripts/test_room.gd"
-## First playable cell prototype. Reuses the existing floor, camera and locomotion.
-const PRISON = preload("res://assets/tilesets/drow_prison.png")
+extends Node2D
 
-func _ready() -> void:
-    super._ready()
-    _set_demo(false)
-    var decorations := Node2D.new()
-    decorations.name = "CellDecoration"
-    add_child(decorations)
-    move_child(decorations, 1)
-    # Separate atlas regions: open gate, bars, bedroll, wall lantern and bucket.
-    _prop(decorations, Rect2i(8, 10, 236, 264), Rect2(92, 352, 180, 207), Color(0.60, 0.66, 0.78, 1))
-    _prop(decorations, Rect2i(259, 14, 191, 255), Rect2(272, 352, 151, 207), Color(0.60, 0.66, 0.78, 1))
-    _prop(decorations, Rect2i(938, 9, 193, 269), Rect2(417, 290, 187, 270))
-    _prop(decorations, Rect2i(5, 1034, 241, 99), Rect2(104, 518, 120, 45))
-    _prop(decorations, Rect2i(753, 979, 165, 159), Rect2(340, 515, 46, 48))
-    _prop(decorations, Rect2i(1202, 973, 113, 167), Rect2(315, 255, 48, 72))
-    _prop(decorations, Rect2i(505, 315, 246, 191), Rect2(255, 392, 75, 58), Color(0.75, 0.80, 0.92, 1))
+const Art = preload("res://area/Art.gd")
+const START = Vector2(-610,-962)
+var hero = preload("res://area/Hero.tscn").instantiate()
+var lift = preload("res://area/Lift.tscn").instantiate()
+var hud = preload("res://area/HUD.tscn").instantiate()
+var rooms = preload("res://area/Rooms.tscn").instantiate()
+var camera := Camera2D.new()
+var key
+var keeper
+var has_key := false
+var visited := false
+var inserted := false
+var note := ""
+var remaining := 0.0
+var checkpoint := START
+var shake := 0.0
+var air = preload("res://area/Air.gd").new()
+var shadow
+var freeze := 0.0
 
-func _prop(parent: Node2D, region: Rect2i, target: Rect2, tint := Color.WHITE) -> void:
-    var atlas := AtlasTexture.new()
-    atlas.atlas = PRISON
-    atlas.region = Rect2(region)
-    atlas.filter_clip = true
-    var sprite := Sprite2D.new()
-    sprite.texture = atlas
-    sprite.centered = false
-    sprite.position = target.position
-    sprite.scale = target.size / Vector2(region.size)
-    sprite.modulate = tint
-    parent.add_child(sprite)
+func _ready():
+    add_child(rooms)
+    add_child(air)
+    shadow = air.halo(self,Vector2.ZERO,Vector2(0.76,0.12),Color(0,0,0.07,0.83))
+    add_child(lift)
+    hero.position = START
+    add_child(hero)
+    hero.hurt.connect(impact.bind(hero))
+    camera.position = Vector2(0,-116)
+    camera.position_smoothing_enabled = true
+    camera.position_smoothing_speed = 7
+    camera.limit_left = -2016
+    camera.limit_right = 2016
+    camera.limit_bottom = 500
+    hero.add_child(camera)
+    add_child(hud)
+    key = Art.place(self,"props/guard_post",[534,821,246,165],-1500,-477,78)
+    var bob = create_tween().set_loops()
+    bob.tween_property(key,"position:y",key.position.y-10,0.85)
+    bob.tween_property(key,"position:y",key.position.y+0,0.85)
+    for point in [Vector2(1420,-384),Vector2(1270,384),Vector2(-650,0),Vector2(-1510,-384)]:
+        var g = preload("res://area/Guard.tscn").instantiate()
+        g.hero = hero
+        g.position = point
+        add_child(g)
+        g.impact.connect(impact.bind(g))
+        keeper = g
+    tell("A voz  •  Siga até o poço central. Desça pela abertura à direita.",5)
+
+func tell(line,seconds=3):
+    note = line
+    remaining = seconds
+
+func impact(target):
+    air.spark(target.position-Vector2(0,55))
+    freeze = 0.05
+    for actor in get_children():
+        if actor==hero or actor.has_signal("impact"):
+            actor.set_physics_process(false)
+            actor.anim.speed_scale = 0
+    shake = 4
+
+func zone(x,y):
+    if hero.riding:
+        return "Ascensão"
+    if y < -700:
+        return "Prisão da Umbraterra"
+    if y > 210:
+        return "Posto de guarda" if x>990 else "Galeria subterrânea"
+    if y < -265:
+        return "Armazém" if x<0 else "Aposentos drow"
+    if absf(x)<230:
+        return "Elevador das prisões"
+    return "Cozinha" if x>1240 else "Corredor das correntes"
+
+func _physics_process(dt):
+    var use := Input.is_action_just_pressed("use")
+    remaining -= dt
+    if hero.hp<=0 or hero.position.y>580:
+        hero.position = checkpoint
+        hero.velocity = Vector2.ZERO
+        hero.hp = 5
+        hero.immune = 2
+        hero.action = ""
+        hero.climbing = false
+        camera.reset_smoothing()
+        tell("A voz  •  Levante-se, Lyria.")
+    var x = hero.position.x
+    var y = hero.position.y
+    var hint := ""
+    if lift.arrived:
+        hint = "Você deixou a prisão drow.   •   Interagir para recomeçar"
+        if use:
+            get_tree().change_scene_to_file("res://scenes/opening_cutscene.tscn")
+            return
+    elif hero.riding:
+        hint = "Subindo pelo poço das prisões…"
+    elif absf(x)<88 and absf(y)<18:
+        checkpoint = Vector2(0,-3)
+        if not visited:
+            visited = true
+            remaining = 0
+        if not has_key:
+            hint = "Elevador desativado  •  Chave no armazém, acima à esquerda. Suba saltando."
+            if use:
+                tell("A voz  •  Os guardas vivem à direita. O carcereiro guarda o baú à esquerda.")
+        elif not inserted:
+            hint = "Interagir  •  Inserir chave de ativação"
+            if use:
+                inserted = true
+                lift.lever.flip_h = true
+                remaining = 0
+        else:
+            hint = "Interagir  •  Subir no elevador"
+            if use:
+                hero.position = Vector2(0,-0.1)
+                hero.riding = true
+                hero.velocity = Vector2.ZERO
+                lift.start()
+    elif absf(x+1500)<115 and absf(y+384)<50 and not has_key:
+        hint = "Derrote o carcereiro" if keeper.hp>0 else "Interagir  •  Pegar chave"
+        if use and keeper.hp==0:
+            has_key = true
+            key.hide()
+            tell("Chave de ativação obtida  •  Volte ao centro pela direita.")
+    elif y< -850 and x>160:
+        hint = "Interagir  •  Ouvir o prisioneiro"
+        if use:
+            tell("Prisioneiro  •  O carcereiro ronda o baú a oeste. Espere a espada baixar.")
+    elif absf(absf(x)-1632)<85 and y>=-20:
+        hint = "↑ ↓   Escada do subsolo"
+    elif y>220:
+        hint = "Escadas nas duas extremidades da galeria"
+    elif absf(x)>470 and absf(x)<1050 and y>-350:
+        hint = "Salte de degrau em degrau"
+    elif y< -800:
+        hint = "Siga à direita até a abertura central"
+    hud.stats.text = "Vida  %d / 5     •     Mana  %d / 2     •     %s" % [hero.hp,int(hero.mana),"Mecanismo ativo" if inserted else ("Chave de ativação" if has_key else "Encontre a chave" if visited else "Encontre o elevador")]
+    hud.zone(zone(x,y))
+    hud.message.text = note if remaining>0 else hint
+
+func _process(dt):
+    if freeze>0:
+        freeze -= dt
+        if freeze<=0:
+            for actor in get_children():
+                if actor==hero or actor.has_signal("impact"):
+                    actor.set_physics_process(true)
+                    actor.anim.speed_scale = 1
+    shake = maxf(0,shake-32*dt)
+    camera.offset = Vector2(randf_range(-shake,shake),randf_range(-shake,shake))
+    shadow.position = hero.position
+    shadow.visible = hero.is_on_floor()

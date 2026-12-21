@@ -39,9 +39,9 @@ func _physics_process(delta: float) -> void:
         _set_demo(false)
     if demo:
         demo_clock += delta
-        if player.position.x > 1775:
+        if player.position.x > 1755:
             demo_direction = -1.0
-        elif player.position.x < 125:
+        elif player.position.x < 145:
             demo_direction = 1.0
         player.move_axis = demo_direction
         player.wants_run = int(demo_clock / 4.0) % 2 == 1

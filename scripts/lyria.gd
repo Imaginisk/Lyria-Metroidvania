@@ -48,7 +48,8 @@ func _physics_process(delta: float) -> void:
 func _apply_frame() -> void:
     var index := 2 if movement_state == "Parada" else int(cycle) % 8
     sprite.texture = RUN if movement_state == "Corrida" else WALK
-    sprite.region_rect = Rect2(Vector2(index % 4, floori(index / 4.0)) * CELL, CELL)
+    var origin := Vector2(index % 4, floori(index / 4.0)) * CELL
+    sprite.region_rect = Rect2(origin.round(), (origin + CELL).round() - origin.round())
     sprite.flip_h = facing < 0.0
 
 func _draw() -> void:
