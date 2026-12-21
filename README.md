@@ -33,4 +33,12 @@ Execute `godot --headless --fixed-fps 60 -s tests/escape.gd` após importar. Rep
 
 ## Arte pendente e limites
 
-Faltam ciclos exclusivos de Lyria golpeando com corrente, sofrendo dano e subindo escada. O jogo combina a ação especial e os elos do elevador, a transição de agachamento com reação ao golpe e o ciclo de caminhada na escada. Um prisioneiro fala atrás das grades, sem retrato ou sprite próprio. A luz azul usa partículas e sombra de contato. O parallax combina o fundo único e névoa. Não há oclusão dinâmica. Conferir recortes, contato dos pés, enquadramento, leitura dos golpes e controles em tela e hardware reais antes de publicar uma versão final.
+Faltam ciclos exclusivos de Lyria golpeando com corrente, sofrendo dano e subindo escada. O jogo combina a ação especial e os elos do elevador, a transição de agachamento com reação ao golpe e o ciclo de caminhada na escada. Um prisioneiro fala atrás das grades, sem retrato ou sprite próprio. A luz azul usa partículas e sombra de contato. O parallax usa recortes do panorama, rocha, névoa e correntes em planos independentes. Não há oclusão dinâmica. Conferir recortes, contato dos pés, enquadramento, leitura dos golpes e controles em tela e hardware reais antes de publicar uma versão final.
+
+## Caverna e prisão subterrânea
+
+A prisão fica suspensa no interior da caverna. As galerias dos drows ficam abaixo da cela inicial. A câmera acompanha o movimento com antecipação horizontal de até 82 px. Os indicadores de vida e mana ficam no canto esquerdo e o objetivo no direito.
+
+Em area/Air.gd, os planos Parallax2D acompanham a câmera em velocidades diferentes. No eixo horizontal, a caverna distante usa 0,16×, as formações intermediárias 0,47× e a névoa 0,63×. A arquitetura e a física usam 1×. Correntes e estalactites passam à frente a 1,24× e as pedras próximas a 1,55×. O deslocamento vertical dos planos próximos é pequeno para preservar a visibilidade durante a viagem de elevador.
+
+As fundações em area/Rooms.gd são decorativas. As colisões continuam no TileMapLayer e na cabine. A cozinha recebe luz alaranjada do forno, os quartos usam violeta e o poço usa azul. Os PNG originais permanecem intactos.

@@ -13,10 +13,22 @@ func _ready():
         l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         l.size.x = 1280
     stats.position.y = 18
-    title.position.y = 56
+    title.position.y = 23
     title.modulate = Color("94e3ff")
-    message.position.y = 539
+    message.position.y = 622
+    stats.size.x = 310
+    stats.position.x = 24
+    stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+    stats.add_theme_font_size_override("font_size",18)
+    objective.position = Vector2(908,24)
+    objective.size.x = 340
+    objective.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+    objective.add_theme_font_size_override("font_size",19)
+    objective.add_theme_constant_override("outline_size",6)
+    objective.modulate = Color("ffe6aa")
+    add_child(objective)
     if DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or "--touch" in OS.get_cmdline_user_args():
+        message.position.y = 540
         var x := 60
         for a in ["west","east","up","duck","dash","use","roll","whip","jump"]:
             var btn := TouchScreenButton.new()
@@ -48,3 +60,9 @@ func zone(value):
         title.text = value
         title.modulate.a = 0
         create_tween().tween_property(title,"modulate:a",1,0.35)
+
+var objective := Label.new()
+
+func update_status(hp,mana,goal):
+    stats.text = "Vida    "+"◆ ".repeat(hp)+"◇ ".repeat(5-hp)+"\nMana  "+"◆ ".repeat(int(mana))+"◇ ".repeat(2-int(mana))
+    objective.text = goal

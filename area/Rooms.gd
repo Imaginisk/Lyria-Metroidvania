@@ -33,6 +33,7 @@ func _ready():
             span((8+i)*side-1,(8+i)*side+1,-i)
         wall(side*21*96,0,1700)
         wall(side*8*96,-1120,410)
+    foundations()
     decorate()
 
 func span(a,b,y):
@@ -113,3 +114,45 @@ func prop(sheet,rect,x,y,w,tint=Color.WHITE):
     var s = Art.place(self,sheet,rect,x,y,w,tint)
     s.z_index = -2
     return s
+
+func foundations():
+    for section in [[-8,-1,-960],[1,8,-960],[-21,-11,-384],[11,21,-384],[-21,-1,0],[1,21,0],[-21,21,384]]:
+        var y = section[2]
+        for i in range(section[0],section[1]):
+            var x = 96*i+48
+            var stone = prop("terrain_blue",[240,283,201,198],x,y+105,99,Color("68749a"))
+            stone.z_index = -5
+            if i%2==0:
+                var brace = prop(ARCH,[12,527,208,167],x,y+126,141,Color("8592b5"))
+                brace.flip_h = i%4==0
+                brace.z_index = -3
+            if i%4==2 and abs(x)>240:
+                for j in 2:
+                    var support = prop(ARCH,[31,260,102,230],x,y+226+j*165,80,Color("626d90"))
+                    support.z_index = -5
+    for side in [-1,1]:
+        for j in 7:
+            prop("terrain_blue",[31,273,103,215],side*2050,505-j*230,137).flip_h = side<0
+        for j in 5:
+            var cliff = prop("terrain_blue",[240,283,201,198],side*850,-890-j*168,183,Color("63769b"))
+            cliff.z_index = -5
+        prop("terrain_blue",[944,935,171,182],side*846,-738,210,Color("677ca8")).z_index = -4
+        for j in 5:
+            prop("terrain_blue",[996,267,110,227],side*938,-882-j*168,93,Color("6581ab")).flip_h = side>0
+    for x in [-1820,-1430,1430,1820]:
+        prop(ARCH,[21,695,222,229],x,-384,385,Color("45547a")).z_index = -4
+    for side in [-1,1]:
+        for i in 7:
+            prop("terrain_blue",[944,935,171,182],side*(166+i*93),-824+sin(i)*22,113).z_index = -3
+        for i in 3:
+            prop(ARCH,[31,260,102,230],side*735,-960-i*176,86)
+        for j in 4:
+            prop("terrain_blue",[31,273,103,215],side*791,-871-j*160,80).flip_h = side<0
+    for x in [-1730,-1350,1330,1710]:
+        prop(ARCH,[924,937,163,193],x,-562,80)
+    for x in [1180,1860]:
+        prop(POST,[1322,22,186,257],x,384,100)
+    prop(FOOD,[27,576,254,197],1350,-108,106)
+    prop(FOOD,[29,71,246,247],1210,0,112)
+    prop(MAGIC,[52,760,152,230],-1870,-474,54)
+    prop(MAGIC,[1036,580,216,142],1680,-384,83)

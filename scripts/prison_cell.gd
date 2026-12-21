@@ -28,12 +28,12 @@ func _ready():
     hero.position = START
     add_child(hero)
     hero.hurt.connect(impact.bind(hero))
-    camera.position = Vector2(0,-116)
+    camera.position = Vector2(0,-72)
     camera.position_smoothing_enabled = true
     camera.position_smoothing_speed = 7
     camera.limit_left = -2016
     camera.limit_right = 2016
-    camera.limit_bottom = 500
+    camera.limit_bottom = 584
     hero.add_child(camera)
     add_child(hud)
     key = Art.place(self,"props/guard_post",[534,821,246,165],-1500,-477,78)
@@ -137,7 +137,7 @@ func _physics_process(dt):
         hint = "Salte de degrau em degrau"
     elif y< -800:
         hint = "Siga à direita até a abertura central"
-    hud.stats.text = "Vida  %d / 5     •     Mana  %d / 2     •     %s" % [hero.hp,int(hero.mana),"Mecanismo ativo" if inserted else ("Chave de ativação" if has_key else "Encontre a chave" if visited else "Encontre o elevador")]
+    hud.update_status(hero.hp,hero.mana,"Mecanismo ativo" if inserted else ("Chave de ativação" if has_key else "Encontre a chave" if visited else "Encontre o elevador"))
     hud.zone(zone(x,y))
     hud.message.text = note if remaining>0 else hint
 
@@ -150,6 +150,8 @@ func _process(dt):
                     actor.set_physics_process(true)
                     actor.anim.speed_scale = 1
     shake = maxf(0,shake-32*dt)
+    var look = clampf(hero.velocity.x*0.27,-82,82)
+    camera.position.x = lerpf(camera.position.x,look,1.0-exp(-4.5*dt))
     camera.offset = Vector2(randf_range(-shake,shake),randf_range(-shake,shake))
     shadow.position = hero.position
     shadow.visible = hero.is_on_floor()
