@@ -1,7 +1,7 @@
 extends Node2D
 
-const Terrain = preload("res://scripts/terrain.gd")
-const Lyria = preload("res://scripts/lyria.gd")
+const Terrain = preload("res://prototypes/terrain.gd")
+const Lyria = preload("res://prototypes/lyria.gd")
 var player: CharacterBody2D
 var demo := true
 var demo_direction := 1.0

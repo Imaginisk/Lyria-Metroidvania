@@ -23,6 +23,13 @@ var ending := false
 @onready var fade: ColorRect = $Fade
 
 func _ready() -> void:
+    if preload("res://components/progress.gd").read_stage()>0:
+        var resume_button := Button.new()
+        resume_button.text = "Retomar do elevador"
+        resume_button.position = Vector2(28,25)
+        resume_button.custom_minimum_size = Vector2(225,54)
+        resume_button.pressed.connect(resume_game)
+        add_child(resume_button)
     next_button.pressed.connect(advance)
     $Skip.pressed.connect(_finish)
     _show_frame()
@@ -62,3 +69,8 @@ func _finish() -> void:
     tween.tween_property(fade, "color:a", 1.0, 0.55)
     await tween.finished
     get_tree().change_scene_to_file(NEXT_SCENE)
+
+func resume_game():
+    if not ending:
+        get_tree().set_meta("lyria_resume",true)
+        _finish()

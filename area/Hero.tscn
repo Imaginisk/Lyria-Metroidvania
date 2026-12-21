@@ -39,6 +39,7 @@ region = Rect2(133, 410, 84, 275)
 filter_clip = true
 
 [node name="Hero" type="CharacterBody2D" unique_id=253835973]
+collision_layer = 2
 script = ExtResource("1")
 
 [node name="Colisao" type="CollisionShape2D" parent="." unique_id=1203523013]

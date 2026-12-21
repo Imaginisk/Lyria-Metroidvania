@@ -1,0 +1,18 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/atlas/drow_prison.png" id="1"]
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(175,230)
+[node name="Porta" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+[node name="Alcance" type="CollisionShape2D" parent="."]
+position = Vector2(0,-110)
+shape = SubResource("reach")
+[node name="Arte" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("1")
+region_enabled = true
+region_rect = Rect2(938,9,193,269)
+region_filter_clip_enabled = true
+position = Vector2(0,-142.863)
+scale = Vector2(1.06218,1.06218)

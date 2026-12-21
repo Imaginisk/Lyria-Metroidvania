@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="s0"]
+size = Vector2(672, 14)
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(672, 14)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(1920, 14)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(1920, 14)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(4032, 14)
+
+[sub_resource type="RectangleShape2D" id="s5"]
+size = Vector2(960, 14)
+
+[sub_resource type="RectangleShape2D" id="s6"]
+size = Vector2(960, 14)
+
+[sub_resource type="RectangleShape2D" id="s7"]
+size = Vector2(192, 14)
+
+[sub_resource type="RectangleShape2D" id="s8"]
+size = Vector2(192, 14)
+
+[sub_resource type="RectangleShape2D" id="s9"]
+size = Vector2(192, 14)
+
+[sub_resource type="RectangleShape2D" id="s10"]
+size = Vector2(192, 14)
+
+[sub_resource type="RectangleShape2D" id="s11"]
+size = Vector2(192, 14)
+
+[sub_resource type="RectangleShape2D" id="s12"]
+size = Vector2(192, 14)
+
+[node name="PisosDeTeste" type="StaticBody2D"]
+
+[node name="Piso0" type="CollisionShape2D" parent="."]
+position = Vector2(-432, -953)
+shape = SubResource("s0")
+one_way_collision = true
+
+[node name="Piso1" type="CollisionShape2D" parent="."]
+position = Vector2(432, -953)
+shape = SubResource("s1")
+one_way_collision = true
+
+[node name="Piso2" type="CollisionShape2D" parent="."]
+position = Vector2(-1056, 7)
+shape = SubResource("s2")
+one_way_collision = true
+
+[node name="Piso3" type="CollisionShape2D" parent="."]
+position = Vector2(1056, 7)
+shape = SubResource("s3")
+one_way_collision = true
+
+[node name="Piso4" type="CollisionShape2D" parent="."]
+position = Vector2(0, 391)
+shape = SubResource("s4")
+one_way_collision = true
+
+[node name="Piso5" type="CollisionShape2D" parent="."]
+position = Vector2(-1536, -377)
+shape = SubResource("s5")
+one_way_collision = true
+
+[node name="Piso6" type="CollisionShape2D" parent="."]
+position = Vector2(1536, -377)
+shape = SubResource("s6")
+one_way_collision = true
+
+[node name="Piso7" type="CollisionShape2D" parent="."]
+position = Vector2(-864, -89)
+shape = SubResource("s7")
+one_way_collision = true
+
+[node name="Piso8" type="CollisionShape2D" parent="."]
+position = Vector2(-960, -185)
+shape = SubResource("s8")
+one_way_collision = true
+
+[node name="Piso9" type="CollisionShape2D" parent="."]
+position = Vector2(-1056, -281)
+shape = SubResource("s9")
+one_way_collision = true
+
+[node name="Piso10" type="CollisionShape2D" parent="."]
+position = Vector2(864, -89)
+shape = SubResource("s10")
+one_way_collision = true
+
+[node name="Piso11" type="CollisionShape2D" parent="."]
+position = Vector2(960, -185)
+shape = SubResource("s11")
+one_way_collision = true
+
+[node name="Piso12" type="CollisionShape2D" parent="."]
+position = Vector2(1056, -281)
+shape = SubResource("s12")
+one_way_collision = true

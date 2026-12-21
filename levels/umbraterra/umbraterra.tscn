@@ -7,10 +7,14 @@
 [ext_resource type="PackedScene" path="res://area/HUD.tscn" id="HUD"]
 
 
-[ext_resource type="TileSet" path="res://levels/tilesets/umbraterra.tres" id="1_igku6"]
+[ext_resource type="PackedScene" path="res://levels/objects/pisos_de_teste.tscn" id="pisos_de_teste"]
+[ext_resource type="PackedScene" path="res://levels/objects/chave.tscn" id="chave"]
+[ext_resource type="PackedScene" path="res://levels/objects/escada.tscn" id="escada"]
+[ext_resource type="PackedScene" path="res://levels/objects/porta.tscn" id="porta"]
+[ext_resource type="Script" path="res://components/zone.gd" id="zone"]
 [ext_resource type="Texture2D" path="res://assets/terrain_blue.png" id="2_0b0ty"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/drow_architecture.png" id="3_ooqav"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/drow_prison.png" id="4_pvxcf"]
+[ext_resource type="Texture2D" path="res://assets/atlas/drow_architecture.png" id="3_ooqav"]
+[ext_resource type="Texture2D" path="res://assets/atlas/drow_prison.png" id="4_pvxcf"]
 [ext_resource type="Texture2D" path="res://assets/props/elevator.png" id="5_6vl8i"]
 [ext_resource type="Texture2D" path="res://assets/props/textiles_and_magic.png" id="6_8f7bx"]
 [ext_resource type="Texture2D" path="res://assets/props/guard_post.png" id="7_xwwmf"]
@@ -203,11 +207,6 @@ filter_clip = true
 [sub_resource type="AtlasTexture" id="AtlasTexture_64rc3"]
 atlas = ExtResource("2_0b0ty")
 region = Rect2(944, 935, 171, 182)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kdxcd"]
-atlas = ExtResource("4_pvxcf")
-region = Rect2(980, 796, 123, 157)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kijyn"]
@@ -766,35 +765,10 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c5edp"]
-atlas = ExtResource("7_xwwmf")
-region = Rect2(534, 821, 246, 165)
-filter_clip = true
-
 [node name="Umbraterra" type="Node2D" unique_id=825103916]
 script = ExtResource("world")
 
-[node name="Terreno" type="Node2D" parent="." unique_id=459860265]
-
-[node name="Chao" type="TileMapLayer" parent="Terreno" unique_id=346158465]
-scale = Vector2(0.44444445, 0.44444445)
-tile_map_data = PackedByteArray("AAD4//b/AAABAAAAAAD5//b/AAACAAAAAAD6//b/AAAAAAAAAAD7//b/AAABAAAAAAD8//b/AAACAAAAAAD9//b/AAAAAAAAAAD+//b/AAABAAAAAAABAPb/AAABAAAAAAACAPb/AAACAAAAAAADAPb/AAAAAAAAAAAEAPb/AAABAAAAAAAFAPb/AAACAAAAAAAGAPb/AAAAAAAAAAAHAPb/AAABAAAAAADr/wAAAAAAAAAAAADs/wAAAAABAAAAAADt/wAAAAACAAAAAADu/wAAAAAAAAAAAADv/wAAAAABAAAAAADw/wAAAAACAAAAAADx/wAAAAAAAAAAAADy/wAAAAABAAAAAADz/wAAAAACAAAAAAD0/wAAAAAAAAAAAAD1/wAAAAABAAAAAAD2/wAAAAACAAAAAAD3/wAAAAAAAAAAAAD4/wAAAAABAAAAAAD5/wAAAAACAAAAAAD6/wAAAAAAAAAAAAD7/wAAAAABAAAAAAD8/wAAAAACAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAADAAAAAAAAAAAAAAAEAAAAAAABAAAAAAAFAAAAAAACAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAABAAAAAAAIAAAAAAACAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAABAAAAAAALAAAAAAACAAAAAAAMAAAAAAAAAAAAAAANAAAAAAABAAAAAAAOAAAAAAACAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAABAAAAAAARAAAAAAACAAAAAAASAAAAAAAAAAAAAAATAAAAAAABAAAAAAAUAAAAAAACAAAAAADr/wQAAAAAAAAAAADs/wQAAAABAAAAAADt/wQAAAACAAAAAADu/wQAAAAAAAAAAADv/wQAAAABAAAAAADw/wQAAAACAAAAAADx/wQAAAAAAAAAAADy/wQAAAABAAAAAADz/wQAAAACAAAAAAD0/wQAAAAAAAAAAAD1/wQAAAABAAAAAAD2/wQAAAACAAAAAAD3/wQAAAAAAAAAAAD4/wQAAAABAAAAAAD5/wQAAAACAAAAAAD6/wQAAAAAAAAAAAD7/wQAAAABAAAAAAD8/wQAAAACAAAAAAD9/wQAAAAAAAAAAAD+/wQAAAABAAAAAAD//wQAAAACAAAAAAAAAAQAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAACAAAAAAADAAQAAAAAAAAAAAAEAAQAAAABAAAAAAAFAAQAAAACAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAABAAAAAAAIAAQAAAACAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAABAAAAAAALAAQAAAACAAAAAAAMAAQAAAAAAAAAAAANAAQAAAABAAAAAAAOAAQAAAACAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAABAAAAAAARAAQAAAACAAAAAAASAAQAAAAAAAAAAAATAAQAAAABAAAAAAAUAAQAAAACAAAAAADr//z/AAAAAAAAAADs//z/AAABAAAAAADt//z/AAACAAAAAADu//z/AAAAAAAAAADv//z/AAABAAAAAADw//z/AAACAAAAAADx//z/AAAAAAAAAADy//z/AAABAAAAAADz//z/AAACAAAAAAD0//z/AAAAAAAAAAALAPz/AAACAAAAAAAMAPz/AAAAAAAAAAANAPz/AAABAAAAAAAOAPz/AAACAAAAAAAPAPz/AAAAAAAAAAAQAPz/AAABAAAAAAARAPz/AAACAAAAAAASAPz/AAAAAAAAAAATAPz/AAABAAAAAAAUAPz/AAACAAAAAAA=")
-tile_set = ExtResource("1_igku6")
-
-[node name="Plataformas" type="TileMapLayer" parent="Terreno" unique_id=1336516380]
-scale = Vector2(0.44444445, 0.44444445)
-tile_map_data = PackedByteArray("AAD2////AAACAAAAAAD3////AAAAAAAAAAD1//7/AAABAAAAAAD2//7/AAACAAAAAAD0//3/AAAAAAAAAAD1//3/AAABAAAAAAAIAP//AAACAAAAAAAJAP//AAAAAAAAAAAJAP7/AAAAAAAAAAAKAP7/AAABAAAAAAAKAP3/AAABAAAAAAALAP3/AAACAAAAAAA=")
-tile_set = ExtResource("1_igku6")
-
-[node name="Paredes" type="TileMapLayer" parent="Terreno" unique_id=257296416]
-scale = Vector2(0.44444445, 0.44444445)
-tile_set = ExtResource("1_igku6")
-
-[node name="Fundo" type="TileMapLayer" parent="Terreno" unique_id=862493884]
-z_index = -6
-scale = Vector2(0.44444445, 0.44444445)
-tile_set = ExtResource("1_igku6")
-collision_enabled = false
+[node name="PisosDeTeste" parent="." instance=ExtResource("pisos_de_teste")]
 
 [node name="Limites" type="Node2D" parent="." unique_id=2035938836]
 
@@ -1346,12 +1320,6 @@ z_index = -2
 position = Vector2(0, -1888.0248)
 scale = Vector2(1.2927928, 1.2927928)
 texture = SubResource("AtlasTexture_n0a1l")
-
-[node name="Prisao_938_9_412" type="Sprite2D" parent="Cenario/Poco" unique_id=673393918]
-z_index = -2
-position = Vector2(0, -1882.8627)
-scale = Vector2(1.0621761, 1.0621761)
-texture = SubResource("AtlasTexture_uty10")
 
 [node name="Aposentos" type="Node2D" parent="Cenario" unique_id=1488302110]
 
@@ -3679,59 +3647,11 @@ texture = SubResource("AtlasTexture_64rc3")
 
 [node name="Escadas" type="Node2D" parent="." unique_id=474803135]
 
-[node name="Oeste" type="Node2D" parent="Escadas" unique_id=524421925]
+[node name="Oeste" parent="Escadas" instance=ExtResource("escada")]
 position = Vector2(-1632, 0)
 
-[node name="Prisao_980_796_355" type="Sprite2D" parent="Escadas/Oeste" unique_id=636796416]
-z_index = -2
-position = Vector2(0, 325.28455)
-scale = Vector2(0.7479675, 0.7479675)
-texture = SubResource("AtlasTexture_kdxcd")
-
-[node name="Prisao_980_796_356" type="Sprite2D" parent="Escadas/Oeste" unique_id=2000939371]
-z_index = -2
-position = Vector2(0, 229.28455)
-scale = Vector2(0.7479675, 0.7479675)
-texture = SubResource("AtlasTexture_kdxcd")
-
-[node name="Prisao_980_796_357" type="Sprite2D" parent="Escadas/Oeste" unique_id=1139174868]
-z_index = -2
-position = Vector2(0, 133.28455)
-scale = Vector2(0.7479675, 0.7479675)
-texture = SubResource("AtlasTexture_kdxcd")
-
-[node name="Prisao_980_796_358" type="Sprite2D" parent="Escadas/Oeste" unique_id=393068768]
-z_index = -2
-position = Vector2(0, 37.284554)
-scale = Vector2(0.7479675, 0.7479675)
-texture = SubResource("AtlasTexture_kdxcd")
-
-[node name="Leste" type="Node2D" parent="Escadas" unique_id=286277535]
+[node name="Leste" parent="Escadas" instance=ExtResource("escada")]
 position = Vector2(1632, 0)
-
-[node name="Prisao_980_796_383" type="Sprite2D" parent="Escadas/Leste" unique_id=2013908039]
-z_index = -2
-position = Vector2(0, 325.28455)
-scale = Vector2(0.7479675, 0.7479675)
-texture = SubResource("AtlasTexture_kdxcd")
-
-[node name="Prisao_980_796_384" type="Sprite2D" parent="Escadas/Leste" unique_id=62276637]
-z_index = -2
-position = Vector2(0, 229.28455)
-scale = Vector2(0.7479675, 0.7479675)
-texture = SubResource("AtlasTexture_kdxcd")
-
-[node name="Prisao_980_796_385" type="Sprite2D" parent="Escadas/Leste" unique_id=712396046]
-z_index = -2
-position = Vector2(0, 133.28455)
-scale = Vector2(0.7479675, 0.7479675)
-texture = SubResource("AtlasTexture_kdxcd")
-
-[node name="Prisao_980_796_386" type="Sprite2D" parent="Escadas/Leste" unique_id=477800580]
-z_index = -2
-position = Vector2(0, 37.284554)
-scale = Vector2(0.7479675, 0.7479675)
-texture = SubResource("AtlasTexture_kdxcd")
 
 [node name="Atmosfera" type="Node2D" parent="." unique_id=1036523083]
 script = ExtResource("9_sssak")
@@ -4887,10 +4807,8 @@ scale_amount_min = 0.012
 scale_amount_max = 0.039
 color = Color(0.8, 0.89, 1, 0.39)
 
-[node name="Chave" type="Sprite2D" parent="." unique_id=539190005]
-position = Vector2(-1500, -503.15854)
-scale = Vector2(0.31707317, 0.31707317)
-texture = SubResource("AtlasTexture_c5edp")
+[node name="Chave" parent="." instance=ExtResource("chave")]
+position = Vector2(-1500, -503)
 
 [node name="Personagens" type="Node2D" parent="." unique_id=423284982]
 
@@ -4908,6 +4826,7 @@ position = Vector2(-650, 0)
 
 [node name="Carcereiro" parent="Personagens" instance=ExtResource("Guard")]
 position = Vector2(-1510, -384)
+protects_key = true
 
 [node name="Elevador" parent="." instance=ExtResource("Lift")]
 position = Vector2(0, 0)
@@ -4919,3 +4838,64 @@ color = Color(0.92, 0.95, 1, 1)
 
 [node name="Prisioneiro" type="Marker2D" parent="."]
 position = Vector2(420, -960)
+
+[node name="Zonas" type="Node2D" parent="."]
+
+[node name="Prisao" type="Marker2D" parent="Zonas"]
+position = Vector2(0, -1020)
+script = ExtResource("zone")
+size = Vector2(1640, 510)
+title = "Prisão da Umbraterra"
+hint = "Siga à direita até a abertura central"
+
+[node name="Posto" type="Marker2D" parent="Zonas"]
+position = Vector2(1500, 340)
+script = ExtResource("zone")
+size = Vector2(1030, 292)
+title = "Posto de guarda"
+hint = ""
+
+[node name="Galeria" type="Marker2D" parent="Zonas"]
+position = Vector2(-510, 340)
+script = ExtResource("zone")
+size = Vector2(3000, 292)
+title = "Galeria subterrânea"
+hint = "Procure as escadas da galeria"
+
+[node name="Armazem" type="Marker2D" parent="Zonas"]
+position = Vector2(-1530, -450)
+script = ExtResource("zone")
+size = Vector2(1000, 350)
+title = "Armazém"
+hint = ""
+
+[node name="Quartos" type="Marker2D" parent="Zonas"]
+position = Vector2(1530, -450)
+script = ExtResource("zone")
+size = Vector2(1000, 350)
+title = "Aposentos drow"
+hint = ""
+
+[node name="Cozinha" type="Marker2D" parent="Zonas"]
+position = Vector2(1630, -80)
+script = ExtResource("zone")
+size = Vector2(780, 335)
+title = "Cozinha"
+hint = ""
+
+[node name="Oeste" type="Marker2D" parent="Zonas"]
+position = Vector2(-750, -135)
+script = ExtResource("zone")
+size = Vector2(544, 435)
+title = "Corredor das correntes"
+hint = "Salte de degrau em degrau"
+
+[node name="Leste" type="Marker2D" parent="Zonas"]
+position = Vector2(750, -135)
+script = ExtResource("zone")
+size = Vector2(544, 435)
+title = "Corredor das correntes"
+hint = "Salte de degrau em degrau"
+
+[node name="Saida" parent="." instance=ExtResource("porta")]
+position = Vector2(0, -1740)

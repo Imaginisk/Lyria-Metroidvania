@@ -10,6 +10,7 @@ func check(ok):
         push_error("Falha no percurso em "+str(hero.position))
 
 func _initialize():
+    Engine.set_meta("lyria_test",true)
     run.call_deferred()
 
 func tick(n):
@@ -102,5 +103,6 @@ func run():
     await tap("use")
     await tick(470)
     check(room.inserted and absf(hero.position.y-room.lift.position.y)<1)
+    check(room.get_node("Saida").overlaps_body(hero))
     print("exit ",room.lift.arrived," ",room.lift.position,hero.position)
     quit(0 if valid and room.lift.arrived and hero.position.y< -1700 else 1)

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/props/guard_post.png" id="1"]
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(186, 182)
+[node name="Chave" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+[node name="Alcance" type="CollisionShape2D" parent="."]
+shape = SubResource("reach")
+[node name="Arte" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+region_enabled = true
+region_rect = Rect2(534,821,246,165)
+region_filter_clip_enabled = true
+scale = Vector2(0.31707317,0.31707317)

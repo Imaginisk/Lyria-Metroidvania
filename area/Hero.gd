@@ -11,8 +11,11 @@ const INPUTS = {
 @onready var shape: CollisionShape2D = $Colisao
 @onready var chain: Node2D = $Corrente
 var ladders: Array[Node] = []
-var hp := 5
-var mana := 2.0
+var vitals = preload("res://components/vitals.gd").new(5)
+var hp: int:
+    get: return vitals.health
+var mana: float:
+    get: return vitals.mana
 var face := 1
 var action := ""
 var timer := 0.0
@@ -47,7 +50,7 @@ func _ready():
 func take_hit(dir):
     if immune>0 or riding or hp<=0:
         return
-    hp -= 1
+    vitals.damage()
     immune = 1.25
     action = "hurt"
     timer = 0.25
@@ -58,14 +61,15 @@ func _physics_process(dt):
     immune -= dt
     cooldown -= dt
     transition -= dt
-    mana = minf(2,mana+dt*0.28)
+    vitals.mana = minf(2,mana+dt*0.28)
     var axis := Input.get_axis("west","east")
     var vertical := Input.get_axis("up","duck")
     var ladder := false
     var top := 0.0
+    var bottom := 0.0
     for anchor in ladders:
-        var diff = global_position-anchor.global_position
-        if absf(diff.x)<48 and diff.y>=-1 and diff.y<=385:
+        if anchor.contains(global_position):
+            bottom = anchor.global_position.y+anchor.length
             top = anchor.global_position.y
             ladder = true
             break
@@ -85,8 +89,7 @@ func _physics_process(dt):
     if action=="":
         if axis!=0:
             face = 1 if axis>0 else -1
-        if Input.is_action_just_pressed("roll") and mana>=1 and is_on_floor():
-            mana -= 1
+        if Input.is_action_just_pressed("roll") and is_on_floor() and vitals.spend_mana():
             timer = 0.42
             immune = maxf(immune,0.39)
             action = "roll"
@@ -101,6 +104,8 @@ func _physics_process(dt):
         if timer<=0:
             action = ""
     var low := (vertical>0 and is_on_floor() and not ladder) or action=="roll"
+    if not low and shape.shape.size.y<92:
+        low = test_move(global_transform,Vector2.UP*36)
     shape.shape.size.y = 56 if low else 92
     shape.position.y = -shape.shape.size.y/2
     var sprint := Input.is_action_pressed("dash")
@@ -110,15 +115,17 @@ func _physics_process(dt):
         var speed := 310 if sprint else 150
         velocity.x = move_toward(velocity.x,0 if low or action=="attack" else speed*axis,1600*dt)
     if climbing:
-        global_position.y = clampf(global_position.y+vertical*230*dt,top,top+384)
+        global_position.y = clampf(global_position.y+vertical*230*dt,top,bottom)
         velocity = Vector2.ZERO
-        if global_position.y in [top,top+384]:
+        if global_position.y in [top,bottom]:
             climbing = false
     else:
-        if buffer>0 and grace>0 and action=="":
+        if buffer>0 and grace>0 and not low and action=="":
             velocity.y = -595
             buffer = 0
             grace = 0
+        if Input.is_action_just_released("jump") and velocity.y < -514:
+            velocity.y = -514
         velocity.y = minf(850,velocity.y+1350*dt)
         move_and_slide()
     animate(low)

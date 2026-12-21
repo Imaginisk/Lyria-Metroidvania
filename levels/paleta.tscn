@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/drow_prison.png" id="1_1r760"]
+[ext_resource type="Texture2D" path="res://assets/atlas/drow_prison.png" id="1_1r760"]
 [ext_resource type="Texture2D" path="res://assets/props/kitchen.png" id="2_fg4u7"]
 [ext_resource type="Texture2D" path="res://assets/props/guard_post.png" id="3_tjbj3"]
 [ext_resource type="Texture2D" path="res://assets/props/textiles_and_magic.png" id="4_y4ytb"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/drow_architecture.png" id="5_l5djl"]
+[ext_resource type="Texture2D" path="res://assets/atlas/drow_architecture.png" id="5_l5djl"]
 [ext_resource type="Texture2D" path="res://assets/props/elevator.png" id="6_3cu2t"]
 [ext_resource type="Texture2D" path="res://assets/terrain_blue.png" id="7_a4dtv"]
 

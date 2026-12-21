@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt6j4ujafvt3m"
-path="res://.godot/imported/drow_architecture.png-990f971e371016bc25f899031fd3a050.ctex"
+uid="uid://jwccin7dxtx2"
+path="res://.godot/imported/drow_prison.png-1a49fbe32081584decc4d104da2d75db.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/drow_architecture.png"
-dest_files=["res://.godot/imported/drow_architecture.png-990f971e371016bc25f899031fd3a050.ctex"]
+source_file="res://assets/atlas/drow_prison.png"
+dest_files=["res://.godot/imported/drow_prison.png-1a49fbe32081584decc4d104da2d75db.ctex"]
 
 [params]
 

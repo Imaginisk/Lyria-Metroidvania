@@ -1,31 +1,73 @@
 extends SceneTree
-## Run after importing. Simulates edits before _ready() on an in-memory instance.
+
+const MAP = preload("res://levels/umbraterra/umbraterra.tscn")
+var valid := true
+
 func _initialize():
+    Engine.set_meta("lyria_test", true)
     run.call_deferred()
 
-func run():
-    var map = load("res://levels/umbraterra/umbraterra.tscn").instantiate()
-    var floor_layer: TileMapLayer = map.get_node("Terreno/Chao")
-    var tile := Vector2i(-5, -10)
-    var changed := Vector2i(22, 0)
-    floor_layer.erase_cell(tile)
-    floor_layer.set_cell(changed, 3, Vector2i.ZERO)
-    map.get_node("Personagens/Lyria").position = Vector2(-650,-960)
-    map.get_node("Chave").position.x = -1460
-    map.get_node("Escadas/Leste").position.x = 1570
-    var extra = load("res://area/Guard.tscn").instantiate()
-    extra.position = Vector2(1850,0)
-    map.get_node("Personagens").add_child(extra)
-    root.add_child(map)
-    for i in 8:
+func tick(count):
+    for i in count:
         await physics_frame
-    var ok := floor_layer.get_cell_source_id(tile)==-1 and floor_layer.get_cell_source_id(changed)==3
-    ok = ok and map.hero.position.x == -650 and map.key.position.x == -1460
-    ok = ok and extra.hero == map.hero and map.hero.ladders[1].position.x == 1570
-    var space := root.world_2d.direct_space_state
-    for cell in [tile,changed]:
-        var at := floor_layer.to_global(floor_layer.map_to_local(cell))
-        var hit := space.intersect_ray(PhysicsRayQueryParameters2D.create(at-Vector2(0,70),at+Vector2(0,60)))
-        ok = ok and hit.is_empty() == (cell == tile)
-    print("Manual level edits: ",ok)
-    quit(0 if ok else 1)
+
+func check(ok, label):
+    print(label, " ", ok)
+    if not ok:
+        valid = false
+
+func use():
+    Input.action_press("use")
+    await tick(3)
+    Input.action_release("use")
+    await tick(4)
+
+func run():
+    var map = MAP.instantiate()
+    var guard = map.get_node("Personagens/Carcereiro")
+    guard.name = "Chefe"
+    map.get_node("Chave").position = Vector2(-1500,-425)
+    map.get_node("Escadas/Leste").position.x = 1570
+    root.add_child(map)
+    var hero = map.hero
+    await tick(10)
+    Input.action_press("east")
+    Input.action_press("dash")
+    await tick(195)
+    Input.action_release("east")
+    Input.action_release("dash")
+    await tick(16)
+    check(map.visited and map.checkpoint.x==map.lift.position.x,"Descoberta correndo")
+    map.remaining = 0
+    hero.position = Vector2(1503,-1)
+    Input.action_press("duck")
+    await tick(15)
+    check(not hero.climbing and not map.hud.message.text.contains("↑"),"Fora do alcance")
+    hero.position = Vector2(1570,-1)
+    await tick(18)
+    check(hero.climbing and map.hud.message.text.contains("↑"),"Escada movida")
+    Input.action_release("duck")
+    var wall := StaticBody2D.new()
+    var shape := CollisionShape2D.new()
+    shape.shape = RectangleShape2D.new()
+    shape.shape.size = Vector2(96,180)
+    wall.position = Vector2(-624,-90)
+    wall.add_child(shape)
+    map.add_child(wall)
+    hero.position = Vector2(-555,-1)
+    hero.face = -1
+    var patrol = map.get_node("Personagens/Patrulha")
+    patrol.position = Vector2(-700,0)
+    await tick(5)
+    Input.action_press("whip")
+    await tick(160)
+    Input.action_release("whip")
+    check(patrol.hp==3 and hero.hp==5 and patrol.position.x < -672,"Parede bloqueia combate")
+    hero.position = Vector2(-1500,-385)
+    await tick(6)
+    await use()
+    check(not map.has_key and guard.hp>0,"Guarda renomeado")
+    guard.vitals.health = 0
+    await use()
+    check(map.has_key,"Chave reposicionada")
+    quit(0 if valid else 1)

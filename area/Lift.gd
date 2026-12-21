@@ -1,6 +1,5 @@
 extends AnimatableBody2D
 
-const Art = preload("res://area/Art.gd")
 var moving := false
 var arrived := false
 @onready var lever: Sprite2D = $Alavanca
@@ -20,3 +19,12 @@ func _physics_process(dt):
         if is_equal_approx(position.y,destination_y):
             arrived = true
             moving = false
+
+@export var discovery_size := Vector2(600,450)
+@export var interaction_size := Vector2(176,36)
+
+func near(point: Vector2) -> bool:
+    return Rect2(-discovery_size/2,discovery_size).has_point(to_local(point))
+
+func can_board(point: Vector2) -> bool:
+    return Rect2(-interaction_size/2,interaction_size).has_point(to_local(point))
